@@ -1,0 +1,13 @@
+{
+  "id": "swarm",
+  "name": "Swarm",
+  "description": "Search and read manga from Swarm.",
+  "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/manga/swarm/manifest.json",
+  "version": "1.0.0",
+  "author": "Pal",
+  "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/swarm.png",
+  "type": "manga-provider",
+  "language": "javascript",
+  "lang": "multi",
+  "payloadURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/manga/swarm/provider.js"
+}

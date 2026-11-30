@@ -871,5 +871,18 @@
       "anilist",
       "enhancements"
     ]
+  },
+  {
+    "id": "swarm",
+    "name": "Swarm",
+    "description": "Search and read manga from Swarm.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/manga/swarm/manifest.json",
+    "author": "Pal",
+    "type": "manga-provider",
+    "language": "javascript",
+    "lang": "multi",
+    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/swarm.png",
+    "website": "https://swarm.ws/",
+    "tags": []
   }
 ]
