@@ -1,0 +1,14 @@
+{
+  "id": "zinmanga",
+  "name": "ZinManga",
+  "description": "Search and read English manga from ZinManga.",
+  "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/manga/zinmanga/manifest.json",
+  "version": "1.0.0",
+  "author": "Pal",
+  "type": "manga-provider",
+  "language": "javascript",
+  "lang": "en",
+  "website": "https://www.zinmanga.net/",
+  "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/zinmanga.jpeg",
+  "payloadURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/manga/zinmanga/provider.js"
+}

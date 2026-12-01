@@ -884,5 +884,18 @@
     "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/swarm.png",
     "website": "https://swarm.ws/",
     "tags": []
+  },
+  {
+    "id": "zinmanga",
+    "name": "ZinManga",
+    "description": "Search and read English manga from ZinManga.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/manga/zinmanga/manifest.json",
+    "author": "Pal",
+    "type": "manga-provider",
+    "language": "javascript",
+    "lang": "en",
+    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/zinmanga.jpeg",
+    "website": "https://www.zinmanga.net/",
+    "tags": []
   }
 ]
