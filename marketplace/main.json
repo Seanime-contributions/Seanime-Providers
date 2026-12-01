@@ -896,6 +896,8 @@
     "lang": "en",
     "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/zinmanga.jpeg",
     "website": "https://www.zinmanga.net/",
-    "tags": []
+    "tags": [
+      "large library"
+    ]
   }
 ]
