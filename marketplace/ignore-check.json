@@ -54,7 +54,7 @@
     {
       "id": "animetoast",
       "ignore": true,
-      "reason": "The website blocks shared IPs."
+      "reason": "The website blocks shared IPs from hosting platforms such as Vercel."
     },
     {
       "id": "kuramanga",
@@ -74,7 +74,7 @@
     {
       "id": "mangatown",
       "ignore": true,
-      "reason": "MangaTown has been temporarily excluded from automated checks."
+      "reason": "The website blocks shared IPs from hosting platforms such as Vercel."
     }
   ]
 }
