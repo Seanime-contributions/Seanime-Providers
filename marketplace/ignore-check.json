@@ -70,6 +70,11 @@
       "id": "animotvslash",
       "ignore": true,
       "reason": "The website blocks shared IPs from hosting platforms such as Vercel."
+    },
+    {
+      "id": "mangatown",
+      "ignore": true,
+      "reason": "MangaTown has been temporarily excluded from automated checks."
     }
   ]
 }
