@@ -49,6 +49,21 @@
     ]
   },
   {
+    "id": "mangatown",
+    "name": "MangaTown",
+    "description": "MangaTown manga provider for Seanime",
+    "manifestURI": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/src/manga/mangatown/manifest.json",
+    "author": "Pal",
+    "type": "manga-provider",
+    "language": "javascript",
+    "lang": "en",
+    "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/mangatown.png",
+    "website": "https://www.mangatown.com",
+    "tags": [
+      "large library"
+    ]
+  },
+  {
     "id": "mangakatana",
     "name": "MangaKatana",
     "description": "MangaKatana is a manga provider for Seanime",
