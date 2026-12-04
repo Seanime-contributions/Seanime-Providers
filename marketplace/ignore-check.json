@@ -75,6 +75,11 @@
       "id": "mangatown",
       "ignore": true,
       "reason": "The website blocks shared IPs from hosting platforms such as Vercel."
+    },
+    {
+      "id": "chikari",
+      "ignore": true,
+      "reason": "The website blocks shared IPs from hosting platforms such as Vercel."
     }
   ]
 }
