@@ -898,5 +898,18 @@
     "tags": [
       "large library"
     ]
+  },
+  {
+    "id": "oriyami",
+    "name": "OriYami",
+    "description": "Search and read manga from OriYami.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/manga/oriyami/manifest.json",
+    "author": "Pal",
+    "type": "manga-provider",
+    "language": "javascript",
+    "lang": "en",
+    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/oriyami.jpeg",
+    "website": "https://oriyami.com/",
+    "tags": []
   }
 ]
