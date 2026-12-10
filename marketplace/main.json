@@ -603,7 +603,10 @@
     "lang": "multi",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/mangaball.png",
     "website": "https://mangaball.net/",
-    "tags": []
+    "tags": [
+      "large library",
+      "scanlator hub"
+    ]
   },
   {
     "id": "dipland-mangafire",
@@ -616,7 +619,10 @@
     "lang": "multi",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/mangafire.png",
     "website": "https://mangafire.to/",
-    "tags": []
+    "tags": [
+      "large library",
+      "scanlator hub"
+    ]
   },
   {
     "id": "dipland-mangadot",
@@ -629,7 +635,10 @@
     "lang": "multi",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/mangadot.png",
     "website": "https://mangadot.net/",
-    "tags": []
+    "tags": [
+      "large library",
+      "scanlator hub"
+    ]
   },
   {
     "id": "shiro",
@@ -754,7 +763,9 @@
     "lang": "en",
     "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/mangastash.ico",
     "website": "https://mangastash.org",
-    "tags": []
+    "tags": [
+      "large library"
+    ]
   },
   {
     "id": "chikari",
@@ -882,7 +893,9 @@
     "lang": "multi",
     "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/swarm.png",
     "website": "https://swarm.ws/",
-    "tags": []
+    "tags": [
+      "scanlator hub"
+    ]
   },
   {
     "id": "zinmanga",
@@ -910,6 +923,8 @@
     "lang": "en",
     "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/oriyami.jpeg",
     "website": "https://oriyami.com/",
-    "tags": []
+    "tags": [
+      "large library"
+    ]
   }
 ]

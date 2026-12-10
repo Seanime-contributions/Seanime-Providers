@@ -109,6 +109,7 @@
       .chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 8px; color: var(--muted); font-size: 10px; }
       .chip b { color: var(--ink); font-weight: 600; }
       .tag-chip { color: var(--ink); border-color: var(--line-strong); background: var(--soft); }
+      .tag-chip[data-tag="nsfw"] { color: #ffaaaa; border-color: var(--danger); background: rgba(212, 93, 93, .16); }
       .details { margin-top: 13px; border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 7px; }
       .detail { display: flex; justify-content: space-between; gap: 14px; color: var(--muted); font-size: 11px; }
       .detail span:last-child { color: var(--ink); text-align: right; overflow-wrap: anywhere; }
@@ -344,7 +345,7 @@
         const article = document.createElement("article"); article.className = "card"; article.style.animationDelay = `${Math.min(index, 12) * 24}ms`;
         const icon = item.icon || placeholderDataUrl;
         const rows = metadataRows(item).map(([key, value]) => `<div class="detail"><span>${escapeHtml(key)}</span><span>${escapeHtml(valueText(value))}</span></div>`).join("");
-        const tags = item.tags.map(tag => `<span class="chip tag-chip">${escapeHtml(tag)}</span>`).join("");
+        const tags = item.tags.map(tag => `<span class="chip tag-chip" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</span>`).join("");
         article.innerHTML = `<div class="card-top"><div class="identity"><img class="icon" src="${escapeHtml(icon)}" alt="" loading="lazy" /><div><h2>${escapeHtml(item.name)}</h2><div class="card-id mono">${escapeHtml(item.id || "")}</div></div></div><span class="version mono">v${escapeHtml(valueText(item.version).replace(/^v/i, ""))}</span></div><div class="card-body"><p class="description">${escapeHtml(item.description || "No description available.")}</p><div class="meta"><span class="chip"><b>${escapeHtml(typeLabel(item.type))}</b></span><span class="chip">${escapeHtml(item.contentLanguage)}</span><span class="chip">${escapeHtml(item.language)}</span>${item.manifestLoaded ? '<span class="chip">manifest ✓</span>' : '<span class="chip">catalog data</span>'}${tags}</div><div class="details">${rows}</div></div><div class="card-footer"><a class="action" href="${escapeHtml(item.manifestURI || "#")}" target="_blank" rel="noopener">Manifest ↗</a>${item.website ? `<a class="action" href="${escapeHtml(item.website)}" target="_blank" rel="noopener">Website ↗</a>` : ""}<button class="action install" type="button">Install</button></div>`;
         const previewCarousel = renderPreviewCarousel(item);
         if (previewCarousel) article.insertBefore(previewCarousel, article.querySelector(".card-body"));

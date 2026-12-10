@@ -78,6 +78,7 @@ For a new extension, add one entry to `marketplace/main.json` with the same `id`
 | `manhwa` | Focuses on Korean comics. |
 | `misc` | General-purpose extension without a more specific category. |
 | `nsfw` | Contains or supports adult content. |
+| `scanlator hub` | Provides manga from multiple scanlation groups. |
 | `stable sources` | Sources are generally reliable and consistently available. |
 | `sub & dub` | Provides both subtitled and dubbed content. |
 | `sub only` | Provides subtitled content only. |
