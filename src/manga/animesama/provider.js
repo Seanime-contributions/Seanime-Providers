@@ -1,10 +1,10 @@
 /**
  * Seanime Extension for Anime-Sama
- * Implements MangaProvider interface for 'https://anime-sama.to'.
+ * Implements MangaProvider interface for 'https://anime-sama.tv'.
  */
 class Provider {
-    api = 'https://anime-sama.to';
-    s2 = 'https://anime-sama.to/s2/scans';
+    api = 'https://anime-sama.tv';
+    s2 = 'https://anime-sama.tv/s2/scans';
     imgCdn = 'https://raw.githubusercontent.com/Anime-Sama/IMG/img/contenu';
     lang = 'vf';
 
@@ -62,7 +62,7 @@ class Provider {
         for (const cardMatch of html.matchAll(cardRegex)) {
             const card = cardMatch[0];
 
-            // Extract slug from href="https://anime-sama.to/catalogue/<slug>"
+            // Extract slug from href="https://anime-sama.tv/catalogue/<slug>"
             const hrefMatch = card.match(/href=["'](?:https?:\/\/[^/"']*)?\/catalogue\/([^/"']+)\/?["']/);
             if (!hrefMatch) continue;
 
@@ -188,7 +188,7 @@ class Provider {
         const referer = `${this.api}/`;
 
         // Pages are static images at:
-        // https://anime-sama.to/s2/scans/{oeuvre}/{chapNum}/{pageNum}.jpg
+        // https://anime-sama.tv/s2/scans/{oeuvre}/{chapNum}/{pageNum}.jpg
         return Array.from({ length: pageCount }, (_, i) => ({
             url: `${this.s2}/${encodedOeuvre}/${chapNum}/${i + 1}.jpg`,
             index: i,
