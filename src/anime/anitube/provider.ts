@@ -2,7 +2,7 @@
 
 class Provider {
   constructor() {
-    this.base = "https://www.anitube.news";
+    this.base = "https://www.anitube.zip";
   }
 
   getSettings() {
@@ -96,33 +96,25 @@ class Provider {
     const blog2Match = html.match(blog2Regex);
 
     if (blog2Match) {
-      const embedUrl = blog2Match[1].replace(/&amp;/gi, "&");
-      const embedReferer = "https://anitube.zip/";
+      const embedUrl = blog2Match[1];
       const embedRes = await fetch(embedUrl, {
-        headers: { "Referer": embedReferer }
+        headers: { "Referer": episode.url, "Sec-Fetch-Dest": "iframe" }
       });
       if (!embedRes.ok) {
         throw new Error(`Failed to fetch Blog2 player page: ${embedRes.status} ${embedRes.statusText}`);
       }
       const embedHtml = await embedRes.text();
-      const fileRegex = /\bfile\s*:\s*(["'])(.*?)\1/i;
+      const fileRegex = /file:\s*["']([^"']+)["']/;
       const fileMatch = embedHtml.match(fileRegex);
 
       if (fileMatch) {
-        const streamUrl = fileMatch[2]
-          .replace(/\\u0026/gi, "&")
-          .replace(/\\\//g, "/")
-          .replace(/&amp;/gi, "&");
-        const streamType = /\.m3u8(?:$|[?#])/i.test(streamUrl) ? "m3u8"
-          : /\.mp4(?:$|[?#])/i.test(streamUrl) ? "mp4"
-          : "unknown";
         return {
           server: "default",
-          headers: { "Referer": embedReferer },
+          headers: { "Referer": embedRes.url },
           videoSources: [{
-            url: streamUrl,
+            url: fileMatch[1].replace(/\\\//g, "/"),
             quality: "auto",
-            type: streamType,
+            type: "m3u8",
             subtitles: [],
           }],
         };
@@ -134,71 +126,51 @@ class Provider {
     const blog1Match = html.match(blog1Regex);
 
     if (blog1Match) {
-      const embedUrl = blog1Match[1];
+      const userAgent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36";
 
-      // Fetch with Referer header to handle the redirect correctly
+      const embedUrl = blog1Match[1];
       const embedRes = await fetch(embedUrl, {
-        headers: { "Referer": this.base }
+        headers: { "Referer": episode.url, "Sec-Fetch-Dest": "iframe" }
       });
       const embedHtml = await embedRes.text();
 
-      const fixedReferer = "https://api.anivideo.net/";
+      const bloggerRegex = /<iframe[^>]*src="([^"]+)"/i;
+      const bloggerMatch = embedHtml.match(bloggerRegex);
 
-      // Deobfuscate the packed script
-      const unpacked = this.unPack(embedHtml);
-      if (unpacked) {
-        const sourcesRegex = /sources:\s*\[([\s\S]*?)\]/;
-        const sourcesMatch = unpacked.match(sourcesRegex);
-
-        if (sourcesMatch) {
-          const sourcesContent = sourcesMatch[1];
-          const videoSources = [];
-
-          const fileObjRegex = /\{\s*["']?file["']?:\s*["']([^"']+)["'](?:,\s*[^}]+?)?,\s*["']?label["']?:\s*["']([^"']+)["']/g;
-
-          let srcMatch;
-          while ((srcMatch = fileObjRegex.exec(sourcesContent)) !== null) {
-             videoSources.push({
-               url: srcMatch[1],
-               quality: srcMatch[2],
-               type: "mp4",
-               headers: { "Referer": fixedReferer } // Changed from finalReferer to fixedReferer
-             });
+      if (bloggerMatch) {
+        const bloggerRes = await fetch(bloggerMatch[1], {
+          headers: {
+            "Referer": embedRes.url,
+            "Sec-Fetch-Dest": "iframe",
+            "User-Agent": userAgent
           }
+        });
+        const bloggerHtml = await bloggerRes.text();
 
-          if (videoSources.length > 0) {
-            return {
-              server: "default",
-              videoSources: videoSources
-            };
-          }
+        const videoSources = [];
+
+        const sourcesRegex = /&quot;(https:[^&]+)&quot;,\[(\d+)\]/g;
+
+        let srcMatch;
+        while ((srcMatch = sourcesRegex.exec(bloggerHtml)) !== null) {
+          videoSources.push({
+            url: JSON.parse(`"${srcMatch[1]}"`),
+            quality: srcMatch[2] === "22" ? "720p" : "360p",
+            type: "mp4",
+            subtitles: [],
+          });
+        }
+
+        if (videoSources.length > 0) {
+          return {
+            server: "default",
+            headers: { "User-Agent": userAgent },
+            videoSources: videoSources
+          };
         }
       }
     }
 
     throw new Error("No supported stream found (checked blog2 and blog1)");
-  }
-
-  // Helper to handle the packed script found in Blog1
-  unPack(code) {
-    const regex = /eval\(function\(p,a,c,k,e,d\).*?return p\}\('([\s\S]*?)',(\d+),(\d+),'(.*?)'\.split\('\|'\)/;
-    const match = code.match(regex);
-    if (!match) return null;
-
-    let [_, p, a, c, k] = match;
-    a = parseInt(a);
-    c = parseInt(c);
-    k = k.split('|');
-
-    const e = (n) => {
-      return (n < a ? '' : e(parseInt(n / a))) + ((n = n % a) > 35 ? String.fromCharCode(n + 29) : n.toString(36));
-    };
-
-    for (let i = c; i--; ) {
-        if (k[i]) {
-            p = p.replace(new RegExp('\\b' + e(i) + '\\b', 'g'), k[i]);
-        }
-    }
-    return p;
   }
 }
