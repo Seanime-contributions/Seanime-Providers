@@ -1,0 +1,13 @@
+{
+  "id": "animeindo",
+  "name": "AnimeIndo",
+  "description": "AnimeIndo is an Indonesian online anime streaming provider.",
+  "manifestURI": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/src/anime/animeindo/manifest.json",
+  "version": "1.0.0",
+  "author": "Pal",
+  "type": "onlinestream-provider",
+  "language": "javascript",
+  "lang": "id",
+  "icon": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/public/animeindo.png",
+  "payloadURI": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/src/anime/animeindo/provider.js"
+}

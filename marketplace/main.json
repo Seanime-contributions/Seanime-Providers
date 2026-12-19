@@ -926,5 +926,20 @@
     "tags": [
       "large library"
     ]
+  },
+  {
+    "id": "animeindo",
+    "name": "AnimeIndo",
+    "description": "AnimeIndo is an Indonesian online anime streaming provider.",
+    "manifestURI": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/src/anime/animeindo/manifest.json",
+    "author": "Pal",
+    "type": "onlinestream-provider",
+    "language": "javascript",
+    "lang": "id",
+    "icon": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/public/animeindo.png",
+    "website": "https://anime-indo.lol/",
+    "tags": [
+      "sub only"
+    ]
   }
 ]
