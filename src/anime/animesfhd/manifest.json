@@ -1,11 +1,11 @@
 {
   "id": "animesfhd",
   "name": "AnimesFHD",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/main/src/anime/animesfhd/manifest.json",
   "language": "javascript",
   "type": "onlinestream-provider",
-  "description": "Online streaming provider for anime in Brazilian Portuguese, subbed and dubbed (animesfhd.net).",
+  "description": "Online streaming provider for anime in Brazilian Portuguese, subbed and dubbed (animesfhd.org).",
   "author": "animesfhd",
   "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/main/public/animesfhd.png",
   "lang": "pt-BR",
