@@ -153,12 +153,15 @@ class Provider {
       const url = `${this.api}/${chapterId}`;
       const html = await this.fetchHTML(url);
 
-      // The page embeds all image URLs in the __NEXT_DATA__ JSON block as initialChapter.images
       const nextDataMatch = html.match(/<script id="__NEXT_DATA__" type="application\/json">([^<]+)<\/script>/);
       if (nextDataMatch) {
         const nextData = JSON.parse(nextDataMatch[1]);
-        const images = nextData?.props?.pageProps?.initialChapter?.images;
-        if (Array.isArray(images) && images.length > 0) {
+        const chapter = nextData?.props?.pageProps?.initialChapter;
+        const rawPages = chapter?.pages ?? chapter?.images;
+        const images = Array.isArray(rawPages)
+          ? rawPages.map((page) => (typeof page === "string" ? page : page?.url)).filter(Boolean)
+          : [];
+        if (images.length > 0) {
           console.log(`Found ${images.length} pages for chapter ${chapterId} (via __NEXT_DATA__)`);
           return images.map((src, index) => ({
             url: src,
