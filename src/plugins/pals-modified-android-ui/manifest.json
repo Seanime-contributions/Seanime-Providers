@@ -1,7 +1,7 @@
 {
   "id": "pals-modified-android-ui",
   "name": "Pal's modified Android UI",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/main/src/plugins/pals-modified-android-ui/manifest.json",
   "language": "typescript",
   "type": "plugin",

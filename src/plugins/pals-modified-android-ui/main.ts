@@ -51,8 +51,8 @@ function init() {
       const head = await ctx.dom.queryOne("head");
       if (!head) return;
       const script = await ctx.dom.createElement("script");
-      script.setText(MOBILE_GUARD + ANDROID_PATCHES.join("\n") + MOBILE_GUARD_END);
-      head.append(script);
+      await script.setText(MOBILE_GUARD + ANDROID_PATCHES.join("\n") + MOBILE_GUARD_END);
+      await head.append(script);
     });
   });
 }
