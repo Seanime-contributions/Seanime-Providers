@@ -555,7 +555,7 @@
     "name": "Pal's modified Android UI",
     "description": "Mobile-only Seanime Android-inspired UI: bottom navigation, compact browsing and details, settings shortcuts, touch player gestures, and responsive performance tweaks.",
     "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/main/src/plugins/pals-modified-android-ui/manifest.json",
-    "author": "Seanime-contributions",
+    "author": "Pal",
     "type": "plugin",
     "language": "typescript",
     "lang": "multi",
