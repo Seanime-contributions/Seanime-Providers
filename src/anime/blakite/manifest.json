@@ -1,0 +1,13 @@
+{
+  "id": "blakite",
+  "name": "Blakite",
+  "description": "Blakite catalog anime provider with season-aware episode lists and direct quality sources.",
+  "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/anime/blakite/manifest.json",
+  "version": "1.0.0",
+  "author": "Pal",
+  "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/main/public/blakite.jpg",
+  "type": "onlinestream-provider",
+  "language": "javascript",
+  "lang": "hi",
+  "payloadURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/anime/blakite/provider.js"
+}
