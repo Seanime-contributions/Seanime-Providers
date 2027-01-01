@@ -956,5 +956,21 @@
     "tags": [
       "sub only"
     ]
+  },
+  {
+    "id": "blakite",
+    "name": "Blakite",
+    "description": "Blakite anime streaming with season-aware episodes and direct MP4/HLS sources.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/anime/blakite/manifest.json",
+    "author": "Pal",
+    "type": "onlinestream-provider",
+    "language": "javascript",
+    "lang": "hi",
+    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/main/public/blakite.jpg",
+    "website": "https://blakiteapi.xyz/",
+    "tags": [
+      "large library",
+      "sub & dub"
+    ]
   }
 ]
